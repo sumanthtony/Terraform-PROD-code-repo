@@ -3,15 +3,15 @@
 #AMI
 
 data "aws_ami" "ubuntu" {
-most_recent = true
-owners = ["099720109477"]  # it is Ubuntu canonial Image ID
+  most_recent = true
+  owners      = ["099720109477"] # it is Ubuntu canonial Image ID
 
-filter {
-name = "name"
-values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-}
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+  }
 
-filter {
+  filter {
     name   = "virtualization-type"
     values = ["hvm"]
   }
@@ -22,8 +22,8 @@ filter {
 #KEY-PAIR
 
 resource "aws_key_pair" "my-ec2-key" {
-key_name = "sumanth-ec2-kp"
-public_key = file("sumanth-ec2-kp.pub")
+  key_name   = "sumanth-ec2-kp"
+  public_key = file("sumanth-ec2-kp.pub")
 }
 
 #VPC - default
@@ -33,13 +33,13 @@ resource "aws_default_vpc" "default" {
 # SECURITY GROUP
 
 resource "aws_security_group" "mysg" {
-name = "terraform-sg"
-description = "It allows all TLS inbound & outbound traffic"
-vpc_id = aws_default_vpc.default.id  # Interpolation
+  name        = "terraform-sg"
+  description = "It allows all TLS inbound & outbound traffic"
+  vpc_id      = aws_default_vpc.default.id # Interpolation
 
-tags = {
-Name = "terraform-sg"
-}
+  tags = {
+    Name = "terraform-sg"
+  }
 }
 # INGRESS (inbound rules)
 
@@ -70,19 +70,19 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_traffic" {
 # Final instance creation by interpolation (connecting all the resources)
 
 resource "aws_instance" "my-ec2-instance" {
-tags = {
-Name = "IAC-SERVER"
-}
+  tags = {
+    Name = "IAC-SERVER"
+  }
 
-ami = data.aws_ami.ubuntu.id
-instance_type = "t3.small"
-key_name = aws_key_pair.my-ec2-key.key_name
-vpc_security_group_ids = [aws_security_group.mysg.id]
+  ami                    = data.aws_ami.ubuntu.id
+  instance_type          = "t3.small"
+  key_name               = aws_key_pair.my-ec2-key.key_name
+  vpc_security_group_ids = [aws_security_group.mysg.id]
 
-root_block_device {
-volume_size = 10
-volume_type = "gp3"
-}
+  root_block_device {
+    volume_size = 10
+    volume_type = "gp3"
+  }
 
 }
 
