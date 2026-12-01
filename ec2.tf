@@ -48,3 +48,9 @@ resource "aws_vpc_security_group_egress_rule" "allow_all_traffic" {
   ip_protocol = "-1"
   cidr_ipv4 = "10.0.0.0/16"
 }
+
+resource "aws_ec2_instance_state" "my_instance_state" {
+
+  instance_id = aws_instance.my_instance.id
+  state = "running"
+}
