@@ -12,7 +12,7 @@ terraform {
   backend "s3" {
     bucket         = "sumanth.99.practice"
     key            = "terraform/tf.state_files"
-    region         = "ap-south-1"
+    region         = "us-west-1"
     dynamodb_table = "sumanth-state-table"
     encrypt        = true
   }
