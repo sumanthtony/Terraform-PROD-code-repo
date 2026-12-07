@@ -5,4 +5,9 @@ resource "aws_s3_bucket" "my_bucket" {
     tags = {
         Name = "${var.env}-${var.s3_bucket_name}-${count.index + 1}"
     }
+
+    tags = {
+        environment = var.env
+    }
+
 }
