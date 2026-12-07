@@ -24,6 +24,8 @@ locals {
 
 module "ec2" {
   source = "./modules/EC2"
+
+  env = env.terraform.workspace
 }
 
 module "s3" {
