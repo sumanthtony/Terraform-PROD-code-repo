@@ -8,4 +8,8 @@ resource "aws_dynamodb_table" "my_dynamodb" {
       name = "LockID"
       type = "S"
     }
+
+    tags = {
+        Environment = var.env   # To filter the resources using Tags
+    }
 }
