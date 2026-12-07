@@ -18,6 +18,10 @@ variable "ec2_instance_volume" {
     default = 10
 }
 
+variable "ec2_instance_count" {
+    type = number
+}
+
 variable "ec2_instance_state" {
     type = string
     default = "stopped"
