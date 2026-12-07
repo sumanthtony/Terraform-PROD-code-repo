@@ -13,6 +13,7 @@ resource "aws_instance" "my_instance" {
   instance_type = var.ec2_instance_type
   key_name = aws_key_pair.my-kp.key_name
   vpc_security_group_ids = [aws_security_group.my_sg.id]
+  count = var.ec2_instance_count
 
   root_block_device {
     volume_size = var.ec2_instance_volume
