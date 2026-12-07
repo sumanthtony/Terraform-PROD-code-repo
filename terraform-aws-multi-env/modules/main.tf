@@ -19,20 +19,27 @@ locals {
       }
   }
 
-  current = lookup(local.env, terraform.workspace, local.env["dev])
+  current = lookup(local.env, terraform.workspace, local.env["dev"])
 }
 
 module "ec2" {
   source = "./modules/EC2"
 
-  env = env.terraform.workspace
+  env = terraform.workspace
+  ec2_instance_count = local.current.instance_count
 }
 
 module "s3" {
   source = "./modules/S3"
+
+  env = terraform.workspace
+  s3_bucket_count = local.current.bucket_count
 }
 
 module "DYNAMODB" {
   source = "./modules/dynamodb"
+
+  env = terraform.workspace
+  dynamodb_table_count = local.current.table_count
 }
 
