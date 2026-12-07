@@ -8,6 +8,7 @@
 resource "aws_instance" "my_instance" {
   tags = {
     Name = "${var.env}-${var.ec2_instance_name}"
+    Environment = var.env   # To filter the resources using Tags
   }
   ami = var.ec2_instance_id
   instance_type = var.ec2_instance_type
