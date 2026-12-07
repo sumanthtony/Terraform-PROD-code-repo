@@ -6,3 +6,7 @@ variable "s3_bucket_name" {
 variable "env" {
     type = string
 }
+
+variable "s3_bucket_count" {
+    type = number
+}
