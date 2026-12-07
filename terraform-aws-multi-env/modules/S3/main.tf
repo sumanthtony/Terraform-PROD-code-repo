@@ -7,7 +7,7 @@ resource "aws_s3_bucket" "my_bucket" {
     }
 
     tags = {
-        environment = var.env
+        environment = var.env   # To filter the resources using Tags
     }
 
 }
