@@ -25,5 +25,4 @@ variable "ec2_instance_state" {
 
 variable "env" {
     type = string
-    default = "dev"
 }
